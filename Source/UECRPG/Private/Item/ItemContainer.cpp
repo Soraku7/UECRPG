@@ -3,9 +3,12 @@
 
 #include "Item/ItemContainer.h"
 
+#include "Character/Component/InteractComponent.h"
 #include "Data/ItemDataStruct.h"
 #include "Function/GlobalFunc.h"
 #include "SubSystem/InventorySystem.h"
+#include "SubSystem/UISystem.h"
+#include "UI/Inventory/ContainerUI.h"
 #include "UI/Item/ItemObject.h"
 
 
@@ -21,6 +24,9 @@ AItemContainer::AItemContainer()
 
 	Mesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Mesh"));
 	Mesh->SetupAttachment(Root);
+
+	InteractComp = CreateDefaultSubobject<UInteractComponent>(TEXT("InteractComp"));
+	InteractComp->SetupAttachment(Root);
 }
 
 // Called when the game starts or when spawned
@@ -80,4 +86,10 @@ void AItemContainer::RemoveALl()
 		UGlobalFunc::GetSubsystem<UInventorySystem>()->BroadcastItemChange();
 		ContainedItems.Empty();
 	}
+}
+
+void AItemContainer::MakeInteraction()
+{
+	IInteractInterface::MakeInteraction();
+	UGlobalFunc::GetSubsystem<UUISystem>()->LoadUI<UContainerUI>()->ShowItems(this);
 }

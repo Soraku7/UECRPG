@@ -99,7 +99,7 @@ void AUECRPGPlayerController::SetupInputComponent()
 
 void AUECRPGPlayerController::OnInputStarted()
 {
-	StopMovement();
+	CurCharacter->GetController()->StopMovement();
 
 	// Update the move destination to wherever the cursor is pointing at
 	UpdateCachedDestination();

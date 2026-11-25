@@ -4,13 +4,15 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
+#include "Interfaces/InteractInterface.h"
 #include "ItemContainer.generated.h"
 
+class UInteractComponent;
 class UItemObject;
 struct FItemPack;
 
 UCLASS()
-class UECRPG_API AItemContainer : public AActor
+class UECRPG_API AItemContainer : public AActor, public IInteractInterface
 {
 	GENERATED_BODY()
 
@@ -24,6 +26,9 @@ protected:
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
 	TObjectPtr<UStaticMeshComponent> Mesh;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+	TObjectPtr<UInteractComponent> InteractComp;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, CateGory = "Config", DisplayName = "ItemPacks")
 	TArray<FItemPack> ItemPacks;
@@ -42,4 +47,6 @@ public:
 	void AddItem(const int32 ItemID, const int32 Num);
 
 	void RemoveALl();
+
+	virtual void MakeInteraction() override;
 };

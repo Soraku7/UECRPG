@@ -5,7 +5,7 @@
 
 #include "Public/Function/GlobalFunc.h"
 #include "Public/SubSystem/UISystem.h"
-#include "Public/UI/GameUI.h"
+#include "SubSystem/GlobalEventSystem.h"
 
 void UUIBase::NativeOnInitialized()
 {
@@ -47,6 +47,11 @@ void UUIBase::DoUnload()
 		InputMode.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock);
 		InputMode.SetHideCursorDuringCapture(false);
 		GetWorld()->GetFirstPlayerController()->SetInputMode(InputMode);
+	}
+	
+	if (bIsInteractableUI)
+	{
+		UGlobalFunc::GetSubsystem<UGlobalEventSystem>()->BroadcastInteractFinish();
 	}
 }
 

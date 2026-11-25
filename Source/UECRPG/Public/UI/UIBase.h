@@ -27,6 +27,9 @@ public:
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Config", DisplayName = "UI Only Mode")
 	bool bIsUIOnlyMode = false;
+	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Config", DisplayName = "bIsInteractableUI")
+	bool bIsInteractableUI = false;
 
 protected:
 	virtual void NativeOnInitialized() override;

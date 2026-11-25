@@ -1,7 +1,7 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 
-#include "SubState/SquadSystem.h"
+#include "SubSystem/SquadSystem.h"
 
 #include "Character/CharacterBase.h"
 #include "Function/GlobalFunc.h"

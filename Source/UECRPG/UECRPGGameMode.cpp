@@ -5,7 +5,7 @@
 #include "Public/Function/GlobalFunc.h"
 #include "Public/SubSystem/UISystem.h"
 #include "Public/UI/GameUI.h"
-#include "SubState/SquadSystem.h"
+#include "Public/SubSystem/SquadSystem.h"
 
 AUECRPGGameMode::AUECRPGGameMode()
 {
