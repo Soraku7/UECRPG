@@ -40,6 +40,41 @@ namespace Character {
 
 namespace Item { 
     /// <summary>
+    /// 护甲类型
+    /// </summary>
+    enum class ArmorType
+    {
+        /// <summary>
+        /// 头盔
+        /// </summary>
+        Helmet = 0,
+        /// <summary>
+        /// 胸甲
+        /// </summary>
+        Chest = 1,
+        /// <summary>
+        /// 腰带
+        /// </summary>
+        Belt = 2,
+        /// <summary>
+        /// 腿甲
+        /// </summary>
+        Leg = 3,
+        /// <summary>
+        /// 鞋
+        /// </summary>
+        Shoe = 4,
+        /// <summary>
+        /// 饰品
+        /// </summary>
+        Trinket = 5,
+    };
+
+} 
+
+
+namespace Item { 
+    /// <summary>
     /// 物品品质
     /// </summary>
     enum class ItemQuality
@@ -108,10 +143,64 @@ namespace Item {
 } 
 
 
+namespace Item { 
+    /// <summary>
+    /// 武器攻击类型
+    /// </summary>
+    enum class WeaponAtkType
+    {
+        /// <summary>
+        /// 远程
+        /// </summary>
+        Range = 0,
+        /// <summary>
+        /// 近战
+        /// </summary>
+        Close = 1,
+        /// <summary>
+        /// 副手
+        /// </summary>
+        Shand = 2,
+    };
+
+} 
+
+
+namespace Item { 
+    /// <summary>
+    /// 武器类型
+    /// </summary>
+    enum class WeaponType
+    {
+        /// <summary>
+        /// 手枪
+        /// </summary>
+        Pistol = 0,
+        /// <summary>
+        /// 步枪
+        /// </summary>
+        Rifle = 1,
+        /// <summary>
+        /// 狙击枪
+        /// </summary>
+        SniperRifle = 2,
+        /// <summary>
+        /// 剑
+        /// </summary>
+        Sword = 3,
+    };
+
+} 
+
+
 namespace Attr { struct Basic; }
+namespace Attr { struct Battle; }
+namespace Attr { struct Core; }
 namespace Character { struct CharacterTable; }
+namespace Item { struct ArmorTable; }
 namespace Item { struct ItemData; }
 namespace Item { struct ItemTable; }
+namespace Item { struct WeaponTable; }
 namespace Uni { struct BasicInfo; }
  struct vector2; 
  struct vector3; 
@@ -145,6 +234,94 @@ struct Basic : public luban::CfgBean
     ::luban::float32 mp;
 
     static constexpr int __ID__ = 679841265;
+
+    int getTypeId() const override { return __ID__; }
+};
+
+}
+
+namespace Attr {
+
+struct Battle : public luban::CfgBean 
+{
+    static bool deserializeBattle(::luban::ByteBuf& _buf, ::luban::SharedPtr<Battle>& _out);
+
+    virtual ~Battle() {}
+
+    bool deserialize(::luban::ByteBuf& _buf);
+
+    /**
+     * 攻击力
+     */
+    ::luban::float32 attack;
+    /**
+     * 防御力
+     */
+    ::luban::float32 defence;
+    /**
+     * 速度
+     */
+    ::luban::float32 speed;
+    /**
+     * 暴击率
+     */
+    ::luban::float32 critical;
+    /**
+     * 命中率
+     */
+    ::luban::float32 hit;
+    /**
+     * 闪避率
+     */
+    ::luban::float32 dodge;
+
+    static constexpr int __ID__ = -399716523;
+
+    int getTypeId() const override { return __ID__; }
+};
+
+}
+
+namespace Attr {
+
+struct Core : public luban::CfgBean 
+{
+    static bool deserializeCore(::luban::ByteBuf& _buf, ::luban::SharedPtr<Core>& _out);
+
+    virtual ~Core() {}
+
+    bool deserialize(::luban::ByteBuf& _buf);
+
+    /**
+     * 力量
+     */
+    ::luban::float32 strength;
+    /**
+     * 敏捷
+     */
+    ::luban::float32 agility;
+    /**
+     * 坚韧
+     */
+    ::luban::float32 toughness;
+    /**
+     * 感知
+     */
+    ::luban::float32 preception;
+    /**
+     * 意志
+     */
+    ::luban::float32 willpower;
+    /**
+     * 智力
+     */
+    ::luban::float32 intelligence;
+    /**
+     * 社交
+     */
+    ::luban::float32 fellowship;
+
+    static constexpr int __ID__ = 1961636220;
 
     int getTypeId() const override { return __ID__; }
 };
@@ -185,8 +362,70 @@ struct CharacterTable : public luban::CfgBean
      * 血量
      */
     ::luban::SharedPtr<Attr::Basic> initAttrBasic;
+    /**
+     * 力量
+     */
+    ::luban::SharedPtr<Attr::Core> initAttrCore;
+    /**
+     * 攻击力
+     */
+    ::luban::SharedPtr<Attr::Battle> initAttrBattle;
+    /**
+     * 初始装备列表
+     */
+    ::luban::Array<::luban::int32> initGearList;
 
     static constexpr int __ID__ = 1358600138;
+
+    int getTypeId() const override { return __ID__; }
+};
+
+}
+
+namespace Item {
+
+struct ArmorTable : public luban::CfgBean 
+{
+    static bool deserializeArmorTable(::luban::ByteBuf& _buf, ::luban::SharedPtr<ArmorTable>& _out);
+
+    virtual ~ArmorTable() {}
+
+    bool deserialize(::luban::ByteBuf& _buf);
+
+    /**
+     * id
+     */
+    ::luban::int32 id;
+    /**
+     * 护甲类型
+     */
+    Item::ArmorType type;
+    /**
+     * 物品等级
+     */
+    ::luban::int32 level;
+    /**
+     * 穿戴等级
+     */
+    ::luban::int32 levelR;
+    /**
+     * 血量
+     */
+    ::luban::SharedPtr<Attr::Basic> attrBasic;
+    /**
+     * 力量
+     */
+    ::luban::SharedPtr<Attr::Core> attrCore;
+    /**
+     * 力量
+     */
+    ::luban::SharedPtr<Attr::Core> attrCoreR;
+    /**
+     * 攻击力
+     */
+    ::luban::SharedPtr<Attr::Battle> attrBattle;
+
+    static constexpr int __ID__ = 413562762;
 
     int getTypeId() const override { return __ID__; }
 };
@@ -263,6 +502,76 @@ struct ItemTable : public luban::CfgBean
     ::luban::SharedPtr<Item::ItemData> itemData;
 
     static constexpr int __ID__ = -965409952;
+
+    int getTypeId() const override { return __ID__; }
+};
+
+}
+
+namespace Item {
+
+struct WeaponTable : public luban::CfgBean 
+{
+    static bool deserializeWeaponTable(::luban::ByteBuf& _buf, ::luban::SharedPtr<WeaponTable>& _out);
+
+    virtual ~WeaponTable() {}
+
+    bool deserialize(::luban::ByteBuf& _buf);
+
+    /**
+     * id
+     */
+    ::luban::int32 id;
+    /**
+     * 武器类型
+     */
+    Item::WeaponType type;
+    /**
+     * 攻击类型
+     */
+    Item::WeaponAtkType atkType;
+    /**
+     * 是否双手
+     */
+    bool TwoHand;
+    /**
+     * 物品等级
+     */
+    ::luban::int32 level;
+    /**
+     *  穿戴所需等级
+     */
+    ::luban::int32 levelR;
+    /**
+     * 模型路径
+     */
+    ::luban::String model;
+    /**
+     * 插槽名称
+     */
+    ::luban::String socket;
+    /**
+     * 待机动画标签
+     */
+    ::luban::String idleAnimTag;
+    /**
+     * 血量
+     */
+    ::luban::SharedPtr<Attr::Basic> attrBasic;
+    /**
+     * 力量
+     */
+    ::luban::SharedPtr<Attr::Core> attrCore;
+    /**
+     * 力量
+     */
+    ::luban::SharedPtr<Attr::Core> attrCoreR;
+    /**
+     * 攻击力
+     */
+    ::luban::SharedPtr<Attr::Battle> attrBattle;
+
+    static constexpr int __ID__ = 1639224503;
 
     int getTypeId() const override { return __ID__; }
 };
@@ -405,6 +714,92 @@ class TbItem
 
 }
 
+namespace Item {
+
+
+class TbWeapon
+{
+    private:
+    ::luban::HashMap<::luban::int32, ::luban::SharedPtr<Item::WeaponTable>> _dataMap;
+    ::luban::Vector<::luban::SharedPtr<Item::WeaponTable>> _dataList;
+    
+    public:
+    bool load(::luban::ByteBuf& _buf)
+    {        
+        int n;
+        if (!_buf.readSize(n)) return false;
+        for(; n > 0 ; --n)
+        {
+            ::luban::SharedPtr<Item::WeaponTable> _v;
+            if(!Item::WeaponTable::deserializeWeaponTable(_buf, _v)) return false;
+            _dataList.push_back(_v);
+            _dataMap[_v->id] = _v;
+        }
+        return true;
+    }
+
+    const ::luban::HashMap<::luban::int32, ::luban::SharedPtr<Item::WeaponTable>>& getDataMap() const { return _dataMap; }
+    const ::luban::Vector<::luban::SharedPtr<Item::WeaponTable>>& getDataList() const { return _dataList; }
+
+    Item::WeaponTable* getRaw(::luban::int32 key)
+    { 
+        auto it = _dataMap.find(key);
+        return it != _dataMap.end() ? it->second.get() : nullptr;
+    }
+
+    ::luban::SharedPtr<Item::WeaponTable> get(::luban::int32 key)
+    { 
+        auto it = _dataMap.find(key);
+        return it != _dataMap.end() ? it->second : nullptr;
+    }
+
+};
+
+}
+
+namespace Item {
+
+
+class TbArmor
+{
+    private:
+    ::luban::HashMap<::luban::int32, ::luban::SharedPtr<Item::ArmorTable>> _dataMap;
+    ::luban::Vector<::luban::SharedPtr<Item::ArmorTable>> _dataList;
+    
+    public:
+    bool load(::luban::ByteBuf& _buf)
+    {        
+        int n;
+        if (!_buf.readSize(n)) return false;
+        for(; n > 0 ; --n)
+        {
+            ::luban::SharedPtr<Item::ArmorTable> _v;
+            if(!Item::ArmorTable::deserializeArmorTable(_buf, _v)) return false;
+            _dataList.push_back(_v);
+            _dataMap[_v->id] = _v;
+        }
+        return true;
+    }
+
+    const ::luban::HashMap<::luban::int32, ::luban::SharedPtr<Item::ArmorTable>>& getDataMap() const { return _dataMap; }
+    const ::luban::Vector<::luban::SharedPtr<Item::ArmorTable>>& getDataList() const { return _dataList; }
+
+    Item::ArmorTable* getRaw(::luban::int32 key)
+    { 
+        auto it = _dataMap.find(key);
+        return it != _dataMap.end() ? it->second.get() : nullptr;
+    }
+
+    ::luban::SharedPtr<Item::ArmorTable> get(::luban::int32 key)
+    { 
+        auto it = _dataMap.find(key);
+        return it != _dataMap.end() ? it->second : nullptr;
+    }
+
+};
+
+}
+
 namespace Character {
 
 
@@ -452,6 +847,8 @@ class Tables
 {
     public:
      Item::TbItem TbItem;
+     Item::TbWeapon TbWeapon;
+     Item::TbArmor TbArmor;
      Character::TbCharacter TbCharacter;
 
     bool load(::luban::Loader<::luban::ByteBuf> loader)
@@ -460,6 +857,12 @@ class Tables
         buf.clear();
         if (!loader(buf, "item_tbitem")) return false;
         if (!TbItem.load(buf)) return false;
+        buf.clear();
+        if (!loader(buf, "item_tbweapon")) return false;
+        if (!TbWeapon.load(buf)) return false;
+        buf.clear();
+        if (!loader(buf, "item_tbarmor")) return false;
+        if (!TbArmor.load(buf)) return false;
         buf.clear();
         if (!loader(buf, "character_tbcharacter")) return false;
         if (!TbCharacter.load(buf)) return false;

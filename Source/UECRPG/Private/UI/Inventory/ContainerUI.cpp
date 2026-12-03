@@ -11,7 +11,7 @@
 #include "UI/Inventory/ContainerSlot.h"
 #include "UI/Inventory/DropArea.h"
 #include "UI/Inventory/ItemDragDropOperation.h"
-#include "UI/Item/ItemObject.h"
+#include "Item/ItemObject.h"
 
 void UContainerUI::NativeOnInitialized()
 {

@@ -7,7 +7,7 @@ void UDataSystem::Initialize(FSubsystemCollectionBase& Collection)
 {
 	Super::Initialize(Collection);
 
-	const std::string Path = TCHAR_TO_UTF8(*FPaths::ProjectContentDir());
+	const std::string Path = UDataFunc::FStringToStd(*FPaths::ProjectContentDir());
 	if (GlobalTables.load([&](::luban::ByteBuf& buf, const std::string& s)
 	{
 		return buf.loadFromFile(Path + "Data/LubanGenerated/" + s + ".bytes");

@@ -2,6 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "GlobalEnum.h"
+#include "UniversalDataStruct.h"
 #include "Luban/Generated/schema.h"
 #include "ItemDataStruct.generated.h"
 
@@ -71,6 +72,60 @@ struct FItemPack
 	int32 Num;
 
 	FItemPack() : ItemID(0), Num(0)
+	{
+	}
+};
+
+USTRUCT(BlueprintType)
+struct FGearData
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ItemData", DisplayName = "Level")
+	int32 Level;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ItemData", DisplayName = "Request Level")
+	int32 LevelR;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ItemData", DisplayName = "Model Path")
+	FString Model;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ItemData", DisplayName = "Socket Name")
+	FString Socket;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ItemData", DisplayName = "IdleAnimTag")
+	FString IdleAnimTag;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ItemData", DisplayName = "BasicAttrData")
+	FBasicAttrData BasicAttrData;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ItemData", DisplayName = "CoreAttrData")
+	FCoreAttrData CoreAttrData;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ItemData", DisplayName = "Request CoreAttrData")
+	FCoreAttrData CoreAttrR;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ItemData", DisplayName = "BattleAttrData")
+	FBattleAttrData BattleAttrData;
+
+	FGearData() : Level(0), LevelR(0), Model(""), Socket(""), IdleAnimTag("")
+	{
+	}
+
+	explicit FGearData(const std::shared_ptr<cfg::Item::WeaponTable>& TableData) : Level(TableData->level),
+		LevelR(TableData->levelR),
+		Model(UDataFunc::StdToFString(TableData->model)), Socket(UDataFunc::StdToFString(TableData->socket)),
+		IdleAnimTag(UDataFunc::StdToFString(TableData->idleAnimTag)),
+		BasicAttrData(FBasicAttrData(TableData->attrBasic)), CoreAttrData(FCoreAttrData(TableData->attrCore)),
+		CoreAttrR(FCoreAttrData(TableData->attrCoreR))
+	{
+	}
+
+	explicit FGearData(const std::shared_ptr<cfg::Item::ArmorTable>& TableData) : Level(TableData->level),
+		LevelR(TableData->levelR),
+		Model(""), Socket(""),
+		BasicAttrData(FBasicAttrData(TableData->attrBasic)), CoreAttrData(FCoreAttrData(TableData->attrCore)),
+		CoreAttrR(FCoreAttrData(TableData->attrCoreR))
 	{
 	}
 };

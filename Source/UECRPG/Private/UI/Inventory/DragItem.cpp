@@ -5,7 +5,7 @@
 
 #include "Function/GlobalFunc.h"
 #include "Runtime/UMG/Public/Components/Image.h"
-#include "UI/Item/ItemObject.h"
+#include "Item/ItemObject.h"
 
 void UDragItem::SetContent(const UItemObject* Item) const
 {

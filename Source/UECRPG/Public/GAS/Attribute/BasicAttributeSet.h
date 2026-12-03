@@ -7,11 +7,11 @@
 #include "AttributeSetBase.h"
 #include "BasicAttributeSet.generated.h"
 
-#define ATTRIBUTE_ACCESSORS(ClassName, PropertyName) \
-	GAMEPLAYATTRIBUTE_PROPERTY_GETTER(ClassName, ClassName) \
-	GAMEPLAYATTRIBUTE_VALUE_GETTER(ClassName) \
-	GAMEPLAYATTRIBUTE_VALUE_SETTER(ClassName) \
-	GAMEPLAYATTRIBUTE_VALUE_INITTER(ClassName)
+// #define ATTRIBUTE_ACCESSORS(ClassName, PropertyName) \
+// 	GAMEPLAYATTRIBUTE_PROPERTY_GETTER(ClassName, PropertyName) \
+// 	GAMEPLAYATTRIBUTE_VALUE_GETTER(ClassName) \
+// 	GAMEPLAYATTRIBUTE_VALUE_SETTER(ClassName) \
+// 	GAMEPLAYATTRIBUTE_VALUE_INITTER(ClassName)
 
 /**
  * 
@@ -68,4 +68,6 @@ public:
 	virtual void PostAttributeChange(const FGameplayAttribute& Attribute, float OldValue, float NewValue) override;
 
 	virtual void PostGameplayEffectExecute(const FGameplayEffectModCallbackData& EffectData) override;
+
+	virtual void GearChange(const FGearData& InGear, const bool bIsWear = true) override;
 };

@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Function/DataFunc.h"
 #include "Luban/Generated/schema.h"
 #include "Subsystems/GameInstanceSubsystem.h"
 #include "DataSystem.generated.h"
@@ -31,6 +32,6 @@ public:
 
 	FORCEINLINE luban::SharedPtr<cfg::Character::CharacterTable> GetTbCharacterData(const FString& CharacterID)
 	{
-		return GlobalTables.TbCharacter.get(TCHAR_TO_UTF8(*CharacterID));
+		return GlobalTables.TbCharacter.get(UDataFunc::FStringToStd(*CharacterID));
 	}
 };

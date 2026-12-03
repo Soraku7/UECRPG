@@ -3,10 +3,9 @@
 
 #include "Public/SubSystem/InventorySystem.h"
 
-#include "Data/ItemDataStruct.h"
 #include "Function/GlobalFunc.h"
 #include "SubSystem/DataSystem.h"
-#include "UI/Item/ItemObject.h"
+#include "Item/ItemObject.h"
 
 FTypeItemHolder::FTypeItemHolder()
 {

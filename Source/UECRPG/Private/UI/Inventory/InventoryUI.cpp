@@ -13,7 +13,7 @@
 #include "UI/Inventory/DropArea.h"
 #include "UI/Inventory/InventorySlot.h"
 #include "UI/Inventory/ItemDragDropOperation.h"
-#include "UI/Item/ItemObject.h"
+#include "Item/ItemObject.h"
 #include "UI/Inventory/ItemTypeToggle.h"
 
 void UInventoryUI::NativeOnInitialized()

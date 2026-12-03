@@ -7,6 +7,7 @@
 #include "Luban/Generated/schema.h"
 #include "AttributeSetBase.generated.h"
 
+struct FGearData;
 class ACharacterBase;
 /**
  * 
@@ -24,4 +25,6 @@ public:
 	virtual void DoInitialize();
 
 	virtual void ReadDataFromTable(const luban::SharedPtr<cfg::Character::CharacterTable>& TbCharacterData);
+
+	virtual void GearChange(const FGearData& InGear, const bool bIsWear = true);
 };

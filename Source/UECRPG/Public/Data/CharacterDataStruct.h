@@ -1,6 +1,7 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "UniversalDataStruct.h"
+#include "Function/DataFunc.h"
 #include "CharacterDataStruct.generated.h"
 
 USTRUCT(BlueprintType)
@@ -23,7 +24,7 @@ struct FCharacterInfoData
 
 	explicit FCharacterInfoData(const luban::SharedPtr<cfg::Character::CharacterTable>& CharacterTable) :
 		InfoData(FInfoData(CharacterTable->basicInfo)), Age(CharacterTable->age),
-		Story(UTF8_TO_TCHAR(CharacterTable->story.c_str()))
+		Story(UDataFunc::StdToFString(CharacterTable->story.c_str()))
 	{
 	}
 };

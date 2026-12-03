@@ -3,6 +3,8 @@
 
 #include "GAS/Attribute/BasicAttributeSet.h"
 
+#include "Data/ItemDataStruct.h"
+
 UBasicAttributeSet::UBasicAttributeSet()
 {
 	InitHealth(0);
@@ -60,4 +62,19 @@ void UBasicAttributeSet::PostAttributeChange(const FGameplayAttribute& Attribute
 void UBasicAttributeSet::PostGameplayEffectExecute(const FGameplayEffectModCallbackData& EffectData)
 {
 	Super::PostGameplayEffectExecute(EffectData);
+}
+
+void UBasicAttributeSet::GearChange(const FGearData& InGear, const bool bIsWear)
+{
+	SetMaxHealth(GetMaxHealth() + bIsWear ? InGear.BasicAttrData.HP * 1 : InGear.BasicAttrData.HP * -1);
+	SetHealth(GetHealth());
+	
+	SetMaxArmor(GetMaxArmor() + bIsWear ? InGear.BasicAttrData.ARP * 1 : InGear.BasicAttrData.ARP * -1);
+	SetArmor(GetArmor());
+	
+	SetMaxAP(GetMaxAP() + bIsWear ? InGear.BasicAttrData.AP * 1 : InGear.BasicAttrData.AP * -1);
+	SetAP(GetMaxAP());
+	
+	SetMaxMP(GetMaxMP() + bIsWear ? InGear.BasicAttrData.AP * 1 : InGear.BasicAttrData.AP * -1);
+	SetAP(GetMaxAP());
 }

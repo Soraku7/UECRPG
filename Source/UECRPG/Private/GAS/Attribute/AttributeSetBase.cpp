@@ -5,7 +5,6 @@
 
 #include "Character/CharacterBase.h"
 #include "Function/GlobalFunc.h"
-#include "GameFramework/Character.h"
 #include "SubSystem/DataSystem.h"
 
 void UAttributeSetBase::DoInitialize()
@@ -20,5 +19,9 @@ void UAttributeSetBase::DoInitialize()
 }
 
 void UAttributeSetBase::ReadDataFromTable(const luban::SharedPtr<cfg::Character::CharacterTable>& TbCharacterData)
+{
+}
+
+void UAttributeSetBase::GearChange(const FGearData& InGear, const bool bIsWear)
 {
 }

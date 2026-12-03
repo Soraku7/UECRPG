@@ -9,7 +9,7 @@
 #include "SubSystem/InventorySystem.h"
 #include "SubSystem/UISystem.h"
 #include "UI/Inventory/ContainerUI.h"
-#include "UI/Item/ItemObject.h"
+#include "Item/ItemObject.h"
 
 
 class UInventorySystem;

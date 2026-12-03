@@ -5,7 +5,7 @@
 
 #include "Function/GlobalFunc.h"
 #include "SubSystem/InventorySystem.h"
-#include "UI/Item/ItemObject.h"
+#include "Item/ItemObject.h"
 
 void UContainerSlot::DoAutoAction()
 {
