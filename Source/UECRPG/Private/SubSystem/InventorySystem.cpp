@@ -4,8 +4,10 @@
 #include "Public/SubSystem/InventorySystem.h"
 
 #include "Function/GlobalFunc.h"
+#include "Item/ArmorObject.h"
 #include "SubSystem/DataSystem.h"
 #include "Item/ItemObject.h"
+#include "Item/WeaponObject.h"
 
 FTypeItemHolder::FTypeItemHolder()
 {
@@ -165,15 +167,23 @@ UItemObject* UInventorySystem::CreateItem(const int32 ItemID)
 
 	UItemObject* Item = NewObject<UItemObject>();
 
-	// switch (ItemType)
-	// {
-	// case EItemType::Consumable:
-	// 	Item = NewObject<UItemObject>();
-	// 	break;
-	// default:
-	// 	Item = NewObject<UItemObject>();
-	// 	break;
-	// }
+	switch (ItemType)
+	{
+	case EItemType::Armor:
+		Item = NewObject<UArmorObject>();
+		break;
+	case EItemType::Weapon:
+		Item = NewObject<UWeaponObject>();
+		break;
+	case EItemType::Collectable:
+	case EItemType::Consumable:
+	case EItemType::Prop:
+	case EItemType::Quest:
+	case EItemType::Mundane:
+	default:
+		Item = NewObject<UItemObject>();
+		break;
+	}
 
 	Item->Initialized(ItemID);
 	return Item;

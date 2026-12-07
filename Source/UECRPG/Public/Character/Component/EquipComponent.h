@@ -4,11 +4,16 @@
 
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
+#include "Interfaces/UnitComponentInterface.h"
 #include "EquipComponent.generated.h"
 
 
+class UItemObject;
+enum class EArmorType : uint8;
+class UArmorObject;
+
 UCLASS(ClassGroup=(Custom), meta=(BlueprintSpawnableComponent))
-class UECRPG_API UEquipComponent : public UActorComponent
+class UECRPG_API UEquipComponent : public UActorComponent, public IUnitComponentInterface
 {
 	GENERATED_BODY()
 
@@ -17,11 +22,23 @@ public:
 	UEquipComponent();
 
 protected:
-	// Called when the game starts
-	virtual void BeginPlay() override;
+	TObjectPtr<ACharacterBase> Owner;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Data", DisplayName = "Armors")
+	TMap<EArmorType, TObjectPtr<UArmorObject>> Armors;
 
 public:
-	// Called every frame
-	virtual void TickComponent(float DeltaTime, ELevelTick TickType,
-	                           FActorComponentTickFunction* ThisTickFunction) override;
+	virtual void DoInitialize() override;
+
+	virtual void DoReset() override;
+
+	virtual void DoDispose() override;
+
+	virtual ACharacterBase* GetCompOwner() const override;
+
+	bool AutoEquip(UItemObject* Item);
+
+	void EquipArmor(UArmorObject* Armor, const EArmorType ArmorType);
+
+	FORCEINLINE TMap<EArmorType, TObjectPtr<UArmorObject>> GetArmors() { return Armors; }
 };

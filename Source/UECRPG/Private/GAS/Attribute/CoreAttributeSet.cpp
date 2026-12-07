@@ -12,7 +12,7 @@ UCoreAttributeSet::UCoreAttributeSet()
 	InitAgility(0);
 	InitToughness(0);
 	InitPreception(0);
-	InitWillPower(0);
+	InitWillpower(0);
 	InitIntelligence(0);
 	InitFellowship(0);
 }

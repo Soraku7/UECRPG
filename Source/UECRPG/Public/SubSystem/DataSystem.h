@@ -34,4 +34,14 @@ public:
 	{
 		return GlobalTables.TbCharacter.get(UDataFunc::FStringToStd(*CharacterID));
 	}
+
+	FORCEINLINE luban::SharedPtr<cfg::Item::ArmorTable> GetTbArmorData(const int32 ItemID)
+	{
+		return GlobalTables.TbArmor.get(ItemID);
+	}
+
+	FORCEINLINE luban::SharedPtr<cfg::Item::WeaponTable> GetTbWeaponData(const int32 ItemID)
+	{
+		return GlobalTables.TbWeapon.get(ItemID);
+	}
 };

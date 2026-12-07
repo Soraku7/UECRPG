@@ -9,6 +9,11 @@
 #include "GameFramework/Character.h"
 #include "CharacterBase.generated.h"
 
+struct FGearData;
+class UAttributeSetBase;
+class UCoreAttributeSet;
+class UBattleAttributeSet;
+class UEquipComponent;
 class UAbilityComponent;
 class UBasicAttributeSet;
 class UAttributeHandleComponent;
@@ -39,8 +44,20 @@ protected:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	TObjectPtr<UAbilityComponent> AbilityComponent;
 
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	TObjectPtr<UEquipComponent> EquipComponent;
+
+	UPROPERTY()
+	TObjectPtr<UBattleAttributeSet> BattleAttribute;
+
 	UPROPERTY()
 	TObjectPtr<UBasicAttributeSet> BasicAttribute;
+
+	UPROPERTY()
+	TObjectPtr<UCoreAttributeSet> CoreAttribute;
+
+	UPROPERTY()
+	TArray<TObjectPtr<UAttributeSetBase>> OwnedAttributeSets;
 
 protected:
 	// Called when the game starts or when spawned
@@ -58,6 +75,8 @@ public:
 
 	virtual UAbilitySystemComponent* GetAbilitySystemComponent() const override;
 
+	void GearChange(const FGearData& InGear, const bool bIsWear = true);
+
 	UFUNCTION(BlueprintCallable)
 	FORCEINLINE FString GetCharacterID() const { return CharacterID; }
 
@@ -66,6 +85,9 @@ public:
 
 	UFUNCTION(BlueprintCallable)
 	FORCEINLINE UAttributeHandleComponent* GetCharacterHandleComponent() const { return CharacterHandleComponent; }
-	
+
+	UFUNCTION(BlueprintCallable)
 	FORCEINLINE UAbilityComponent* GetAbilityComponent() const { return AbilityComponent; }
+
+	FORCEINLINE UEquipComponent* GetEquipComponent() const { return EquipComponent; }
 };

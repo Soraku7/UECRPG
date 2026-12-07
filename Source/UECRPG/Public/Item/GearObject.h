@@ -13,4 +13,11 @@ UCLASS()
 class UECRPG_API UGearObject : public UItemObject
 {
 	GENERATED_BODY()
+
+protected:
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, DisplayName = "Gear Data")
+	FGearData GearData;
+
+public:
+	FORCEINLINE FGearData GetGearData() const { return GearData; }
 };

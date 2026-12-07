@@ -3,33 +3,87 @@
 
 #include "Character/Component/EquipComponent.h"
 
+#include "Character/CharacterBase.h"
+#include "Function/GlobalFunc.h"
+#include "Item/ArmorObject.h"
+#include "Item/ItemObject.h"
+#include "Item/WeaponObject.h"
+#include "SubSystem/DataSystem.h"
+#include "SubSystem/InventorySystem.h"
+
 
 // Sets default values for this component's properties
 UEquipComponent::UEquipComponent()
 {
 	// Set this component to be initialized when the game starts, and to be ticked every frame.  You can turn these features
 	// off to improve performance if you don't need them.
-	PrimaryComponentTick.bCanEverTick = true;
+	PrimaryComponentTick.bCanEverTick = false;
 
 	// ...
 }
 
-
-// Called when the game starts
-void UEquipComponent::BeginPlay()
+void UEquipComponent::DoInitialize()
 {
-	Super::BeginPlay();
+	Owner = Cast<ACharacterBase>(GetOwner());
+	if (!IsValid(Owner))
+	{
+		return;
+	}
 
-	// ...
-	
+	const auto TbCharacterData = UGlobalFunc::GetSubsystem<UDataSystem>()->GetTbCharacterData(Owner->GetCharacterID());
+	if (TbCharacterData != nullptr)
+	{
+		for (const auto GearID : TbCharacterData->initGearList)
+		{
+			const auto Item = UGlobalFunc::GetSubsystem<UInventorySystem>()->CreateItem(GearID);
+			if (IsValid(Item))
+			{
+				AutoEquip(Item);
+			}
+		}
+	}
 }
 
-
-// Called every frame
-void UEquipComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
+void UEquipComponent::DoReset()
 {
-	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
-
-	// ...
+	IUnitComponentInterface::DoReset();
 }
 
+void UEquipComponent::DoDispose()
+{
+	IUnitComponentInterface::DoDispose();
+}
+
+ACharacterBase* UEquipComponent::GetCompOwner() const
+{
+	return IUnitComponentInterface::GetCompOwner();
+}
+
+bool UEquipComponent::AutoEquip(UItemObject* Item)
+{
+	if (Item->IsA(UArmorObject::StaticClass()))
+	{
+		const auto Armor = Cast<UArmorObject>(Item);
+		EquipArmor(Armor, Armor->GetArmorType());
+		return true;
+	}
+
+	if (Item->IsA(UWeaponObject::StaticClass()))
+	{
+	}
+
+	return false;
+}
+
+void UEquipComponent::EquipArmor(UArmorObject* Armor, const EArmorType ArmorType)
+{
+	const auto CurSlotArmor = Armors.FindRef(ArmorType);
+	if (IsValid(CurSlotArmor))
+	{
+		UGlobalFunc::GetSubsystem<UInventorySystem>()->AddItem(CurSlotArmor->GetItemID());
+		Owner->GearChange(CurSlotArmor->GetGearData(), false);
+	}
+	Armors.Add(ArmorType, Armor);
+	Owner->GearChange(Armor->GetGearData(), true);
+	UGlobalFunc::GetSubsystem<UInventorySystem>()->ReduceItem(Armor->GetItemID());
+}

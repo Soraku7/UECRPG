@@ -5,10 +5,13 @@
 
 #include "Character/Component/AbilityComponent.h"
 #include "Character/Component/AttributeHandleComponent.h"
+#include "Character/Component/EquipComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Function/GlobalFunc.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GAS/Attribute/BasicAttributeSet.h"
+#include "GAS/Attribute/BattleAttributeSet.h"
+#include "GAS/Attribute/CoreAttributeSet.h"
 #include "SubSystem/DataSystem.h"
 
 
@@ -34,8 +37,11 @@ ACharacterBase::ACharacterBase()
 
 	CharacterHandleComponent = CreateDefaultSubobject<UAttributeHandleComponent>(TEXT("CharacterHandleComponent"));
 	AbilityComponent = CreateDefaultSubobject<UAbilityComponent>(TEXT("AbilityComponent"));
+	EquipComponent = CreateDefaultSubobject<UEquipComponent>(TEXT("EquipComponent"));
 
 	BasicAttribute = CreateDefaultSubobject<UBasicAttributeSet>(TEXT("BasicAttribute"));
+	BattleAttribute = CreateDefaultSubobject<UBattleAttributeSet>(TEXT("BattleAttribute"));
+	CoreAttribute = CreateDefaultSubobject<UCoreAttributeSet>(TEXT("CoreAttribute"));
 }
 
 // Called when the game starts or when spawned
@@ -59,6 +65,7 @@ void ACharacterBase::InitializeData_Implementation()
 	for (UAttributeSet* UAttributeSet : GetAbilityComponent()->GetSpawnedAttributes())
 	{
 		const auto AttrSet = Cast<UAttributeSetBase>(UAttributeSet);
+		OwnedAttributeSets.AddUnique(AttrSet);
 		AttrSet->DoInitialize();
 	}
 
@@ -85,4 +92,12 @@ void ACharacterBase::SetupPlayerInputComponent(UInputComponent* PlayerInputCompo
 UAbilitySystemComponent* ACharacterBase::GetAbilitySystemComponent() const
 {
 	return AbilityComponent;
+}
+
+void ACharacterBase::GearChange(const FGearData& InGear, const bool bIsWear)
+{
+	for (const auto AttrSet : OwnedAttributeSets)
+	{
+		AttrSet->GearChange(InGear, bIsWear);
+	}
 }
