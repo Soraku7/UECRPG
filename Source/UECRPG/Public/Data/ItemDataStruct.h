@@ -117,7 +117,7 @@ struct FGearData
 		Model(UDataFunc::StdToFString(TableData->model)), Socket(UDataFunc::StdToFString(TableData->socket)),
 		IdleAnimTag(UDataFunc::StdToFString(TableData->idleAnimTag)),
 		BasicAttrData(FBasicAttrData(TableData->attrBasic)), CoreAttrData(FCoreAttrData(TableData->attrCore)),
-		CoreAttrR(FCoreAttrData(TableData->attrCoreR))
+		CoreAttrR(FCoreAttrData(TableData->attrCoreR)), BattleAttrData(FBattleAttrData(TableData->attrBattle))
 	{
 	}
 
@@ -127,5 +127,53 @@ struct FGearData
 		BasicAttrData(FBasicAttrData(TableData->attrBasic)), CoreAttrData(FCoreAttrData(TableData->attrCore)),
 		CoreAttrR(FCoreAttrData(TableData->attrCoreR))
 	{
+	}
+};
+
+USTRUCT(BlueprintType)
+struct FWeaponData
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "WeaponData", DisplayName = "BaseDamage")
+	float BaseDamage;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "WeaponData", DisplayName = "Range")
+	int32 Range;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category= "WeaponData", DisplayName = "ClipAmmo")
+	int32 ClipAmmo;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "WeaponData", DisplayName = "MaxAmmo")
+	int32 MaxAmmo;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "WeaponData", DisplayName = "ShotAmmo")
+	int32 ShotAmmo;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "WeaponData", DisplayName = "FireRate")
+	float FireRate;
+
+	FWeaponData() : BaseDamage(0), Range(0), ClipAmmo(0), MaxAmmo(0), ShotAmmo(0)
+	{
+	}
+
+	explicit FWeaponData(const std::shared_ptr<cfg::Item::WeaponTable>& TableData) : BaseDamage(TableData->baseDamage),
+		Range(TableData->range), ClipAmmo(TableData->clipAmmo != nullptr ? *TableData->clipAmmo : 0),
+		MaxAmmo(TableData->maxAmmo != nullptr ? *TableData->maxAmmo : 0),
+		ShotAmmo(TableData->shotAmmo != nullptr ? *TableData->shotAmmo : 0),
+		FireRate(TableData->fireRate != nullptr ? *TableData->fireRate : 0)
+	{
+	}
+
+	static FWeaponData Set(const FWeaponData& InWeapon)
+	{
+		FWeaponData WeaponData;
+		WeaponData.BaseDamage = InWeapon.BaseDamage;
+		WeaponData.Range = InWeapon.Range;
+		WeaponData.ClipAmmo = InWeapon.ClipAmmo;
+		WeaponData.MaxAmmo = InWeapon.MaxAmmo;
+		WeaponData.ShotAmmo = InWeapon.ShotAmmo;
+		WeaponData.FireRate = InWeapon.FireRate;
+		return WeaponData;
 	}
 };

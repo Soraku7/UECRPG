@@ -226,6 +226,12 @@ bool Item::WeaponTable::deserialize(::luban::ByteBuf& _buf)
     if(!Attr::Core::deserializeCore(_buf, attrCore)) return false;
     if(!Attr::Core::deserializeCore(_buf, attrCoreR)) return false;
     if(!Attr::Battle::deserializeBattle(_buf, attrBattle)) return false;
+    if(!_buf.readFloat(baseDamage)) return false;
+    if(!_buf.readInt(range)) return false;
+    { bool _has_value_; if(!_buf.readBool(_has_value_)){return false;}  if(_has_value_) { clipAmmo.reset(new ::luban::int32()); if(!_buf.readInt(*clipAmmo)) return false; } else { clipAmmo.reset(); } }
+    { bool _has_value_; if(!_buf.readBool(_has_value_)){return false;}  if(_has_value_) { maxAmmo.reset(new ::luban::int32()); if(!_buf.readInt(*maxAmmo)) return false; } else { maxAmmo.reset(); } }
+    { bool _has_value_; if(!_buf.readBool(_has_value_)){return false;}  if(_has_value_) { shotAmmo.reset(new ::luban::int32()); if(!_buf.readInt(*shotAmmo)) return false; } else { shotAmmo.reset(); } }
+    { bool _has_value_; if(!_buf.readBool(_has_value_)){return false;}  if(_has_value_) { fireRate.reset(new ::luban::float32()); if(!_buf.readFloat(*fireRate)) return false; } else { fireRate.reset(); } }
 
     return true;
 }

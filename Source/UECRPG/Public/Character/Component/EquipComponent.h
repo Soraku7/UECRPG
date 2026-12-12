@@ -8,6 +8,7 @@
 #include "EquipComponent.generated.h"
 
 
+class UWeaponObject;
 class UItemObject;
 enum class EArmorType : uint8;
 class UArmorObject;
@@ -22,10 +23,14 @@ public:
 	UEquipComponent();
 
 protected:
+	UPROPERTY()
 	TObjectPtr<ACharacterBase> Owner;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Data", DisplayName = "Armors")
 	TMap<EArmorType, TObjectPtr<UArmorObject>> Armors;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Data", DisplayName = "Weapons")
+	TMap<uint8, TObjectPtr<UWeaponObject>> Weapons;
 
 public:
 	virtual void DoInitialize() override;
@@ -39,6 +44,10 @@ public:
 	bool AutoEquip(UItemObject* Item);
 
 	void EquipArmor(UArmorObject* Armor, const EArmorType ArmorType);
+	
+	void EquipWeapon(UWeaponObject* Weapon, const uint8 SlotIndex);
 
 	FORCEINLINE TMap<EArmorType, TObjectPtr<UArmorObject>> GetArmors() { return Armors; }
+
+	FORCEINLINE TMap<uint8, TObjectPtr<UWeaponObject>> GetWeapons() { return Weapons; }
 };

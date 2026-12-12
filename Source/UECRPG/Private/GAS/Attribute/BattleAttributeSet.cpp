@@ -42,10 +42,12 @@ void UBattleAttributeSet::PostGameplayEffectExecute(const FGameplayEffectModCall
 
 void UBattleAttributeSet::GearChange(const FGearData& InGear, const bool bIsWear)
 {
-	SetAttack(GetAttack() + bIsWear ? InGear.BattleAttrData.Attack * 1 : InGear.BattleAttrData.Attack * -1);
-	SetDefence(GetDefence() + bIsWear ? InGear.BattleAttrData.Defence * 1 : InGear.BattleAttrData.Defence * -1);
-	SetSpeed(GetSpeed() + bIsWear ? InGear.BattleAttrData.Speed * 1 : InGear.BattleAttrData.Speed * -1);
-	SetCritical(GetCritical() + bIsWear ? InGear.BattleAttrData.Critical * 1 : InGear.BattleAttrData.Critical * -1);
-	SetHit(GetHit() + bIsWear ? InGear.BattleAttrData.Hit * 1 : InGear.BattleAttrData.Hit * -1);
-	SetDodge(GetDodge() + bIsWear ? InGear.BattleAttrData.Dodge * 1 : InGear.BattleAttrData.Dodge * -1);
+	const float Sign = bIsWear ? 1.f : -1.f;
+
+	SetAttack(GetAttack() + InGear.BattleAttrData.Attack * Sign);
+	SetDefence(GetDefence() + InGear.BattleAttrData.Defence * Sign);
+	SetSpeed(GetSpeed() + InGear.BattleAttrData.Speed * Sign);
+	SetCritical(GetCritical() + InGear.BattleAttrData.Critical * Sign);
+	SetHit(GetHit() + InGear.BattleAttrData.Hit * Sign);
+	SetDodge(GetDodge() + InGear.BattleAttrData.Dodge * Sign);
 }

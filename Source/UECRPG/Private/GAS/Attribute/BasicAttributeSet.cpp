@@ -66,15 +66,17 @@ void UBasicAttributeSet::PostGameplayEffectExecute(const FGameplayEffectModCallb
 
 void UBasicAttributeSet::GearChange(const FGearData& InGear, const bool bIsWear)
 {
-	SetMaxHealth(GetMaxHealth() + bIsWear ? InGear.BasicAttrData.HP * 1 : InGear.BasicAttrData.HP * -1);
+	const float Sign = bIsWear ? 1.f : -1.f;
+
+	SetMaxHealth(GetMaxHealth() + InGear.BasicAttrData.HP * Sign);
 	SetHealth(GetHealth());
-	
-	SetMaxArmor(GetMaxArmor() + bIsWear ? InGear.BasicAttrData.ARP * 1 : InGear.BasicAttrData.ARP * -1);
+
+	SetMaxArmor(GetMaxArmor() + InGear.BasicAttrData.ARP * Sign);
 	SetArmor(GetArmor());
-	
-	SetMaxAP(GetMaxAP() + bIsWear ? InGear.BasicAttrData.AP * 1 : InGear.BasicAttrData.AP * -1);
+
+	SetMaxAP(GetMaxAP() + InGear.BasicAttrData.AP * Sign);
 	SetAP(GetMaxAP());
-	
-	SetMaxMP(GetMaxMP() + bIsWear ? InGear.BasicAttrData.AP * 1 : InGear.BasicAttrData.AP * -1);
+
+	SetMaxMP(GetMaxMP() + InGear.BasicAttrData.AP * Sign);
 	SetAP(GetMaxAP());
 }

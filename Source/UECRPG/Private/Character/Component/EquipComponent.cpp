@@ -51,7 +51,7 @@ void UEquipComponent::DoReset()
 
 void UEquipComponent::DoDispose()
 {
-	IUnitComponentInterface::DoDispose();
+	Armors.Empty();
 }
 
 ACharacterBase* UEquipComponent::GetCompOwner() const
@@ -70,6 +70,9 @@ bool UEquipComponent::AutoEquip(UItemObject* Item)
 
 	if (Item->IsA(UWeaponObject::StaticClass()))
 	{
+		const auto Weapon = Cast<UWeaponObject>(Item);
+		EquipWeapon(Weapon, 0);
+		return true;
 	}
 
 	return false;
@@ -86,4 +89,36 @@ void UEquipComponent::EquipArmor(UArmorObject* Armor, const EArmorType ArmorType
 	Armors.Add(ArmorType, Armor);
 	Owner->GearChange(Armor->GetGearData(), true);
 	UGlobalFunc::GetSubsystem<UInventorySystem>()->ReduceItem(Armor->GetItemID());
+}
+
+void UEquipComponent::EquipWeapon(UWeaponObject* Weapon, const uint8 SlotIndex)
+{
+	const uint8 AnotherSlotIndex = SlotIndex - 1 < 0 ? 1 : SlotIndex - 1;
+	const auto CurSlotWeapon = Weapons.FindRef(SlotIndex);
+	if (IsValid(CurSlotWeapon))
+	{
+		UGlobalFunc::GetSubsystem<UInventorySystem>()->AddItem(CurSlotWeapon->GetItemID());
+		Owner->GearChange(CurSlotWeapon->GetGearData(), false);
+
+		if (CurSlotWeapon->IsTwoHand())
+		{
+			Weapons.Remove(AnotherSlotIndex);
+		}
+	}
+
+	Weapons.Add(SlotIndex, Weapon);
+	Owner->GearChange(Weapon->GetGearData());
+
+	if (Weapon->IsTwoHand())
+	{
+		const auto AnotherSlotWeapon = Weapons.FindRef(AnotherSlotIndex);
+		if (IsValid(AnotherSlotWeapon))
+		{
+			UGlobalFunc::GetSubsystem<UInventorySystem>()->AddItem(AnotherSlotIndex);
+			Owner->GearChange(AnotherSlotWeapon->GetGearData(), false);
+		}
+		Weapons.Add(AnotherSlotIndex, Weapon);
+	}
+
+	UGlobalFunc::GetSubsystem<UInventorySystem>()->ReduceItem(Weapon->GetItemID());
 }

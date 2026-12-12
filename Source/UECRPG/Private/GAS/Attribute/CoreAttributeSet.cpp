@@ -54,13 +54,14 @@ void UCoreAttributeSet::PostGameplayEffectExecute(const FGameplayEffectModCallba
 
 void UCoreAttributeSet::GearChange(const FGearData& InGear, const bool bIsWear)
 {
-	SetStrength(GetStrength() + bIsWear ? InGear.CoreAttrData.Strength * 1 : InGear.CoreAttrData.Strength * -1);
-	SetAgility(GetAgility() + bIsWear ? InGear.CoreAttrData.Agility * 1 : InGear.CoreAttrData.Agility * -1);
-	SetToughness(GetToughness() + bIsWear ? InGear.CoreAttrData.Toughness * 1 : InGear.CoreAttrData.Toughness * -1);
-	SetPreception(GetPreception() + bIsWear ? InGear.CoreAttrData.Preception * 1 : InGear.CoreAttrData.Preception * -1);
-	SetWillpower(GetWillpower() + bIsWear ? InGear.CoreAttrData.Willpower * 1 : InGear.CoreAttrData.Willpower * -1);
-	SetIntelligence(GetIntelligence() + bIsWear
-		                ? InGear.CoreAttrData.Intelligence * 1
-		                : InGear.CoreAttrData.Intelligence * -1);
-	SetFellowship(GetFellowship() + bIsWear ? InGear.CoreAttrData.Fellowship * 1 : InGear.CoreAttrData.Fellowship * -1);
+	const float Sign = bIsWear ? 1.f : -1.f;
+
+	SetStrength(GetStrength() + InGear.CoreAttrData.Strength * Sign);
+	SetAgility(GetAgility() + InGear.CoreAttrData.Agility * Sign);
+	SetToughness(GetToughness() + InGear.CoreAttrData.Toughness * Sign);
+	SetPreception(GetPreception() + InGear.CoreAttrData.Preception * Sign);
+	SetWillpower(GetWillpower() + InGear.CoreAttrData.Willpower * Sign);
+	SetIntelligence(GetIntelligence() +
+		InGear.CoreAttrData.Intelligence * Sign);
+	SetFellowship(GetFellowship() + InGear.CoreAttrData.Fellowship * Sign);
 }

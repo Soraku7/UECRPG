@@ -570,6 +570,30 @@ struct WeaponTable : public luban::CfgBean
      * 攻击力
      */
     ::luban::SharedPtr<Attr::Battle> attrBattle;
+    /**
+     * 基准伤害
+     */
+    ::luban::float32 baseDamage;
+    /**
+     * 攻击范围
+     */
+    ::luban::int32 range;
+    /**
+     * 弹匣弹药
+     */
+    ::luban::SharedPtr<::luban::int32> clipAmmo;
+    /**
+     * 最大弹药
+     */
+    ::luban::SharedPtr<::luban::int32> maxAmmo;
+    /**
+     * 射出弹药
+     */
+    ::luban::SharedPtr<::luban::int32> shotAmmo;
+    /**
+     * 射速
+     */
+    ::luban::SharedPtr<::luban::float32> fireRate;
 
     static constexpr int __ID__ = 1639224503;
 
