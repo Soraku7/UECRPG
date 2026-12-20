@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "AbilitySystemComponent.h"
 #include "AttributeSetBase.h"
+#include "Data/GlobalEnum.h"
 #include "BasicAttributeSet.generated.h"
 
 // #define ATTRIBUTE_ACCESSORS(ClassName, PropertyName) \
@@ -70,4 +71,22 @@ public:
 	virtual void PostGameplayEffectExecute(const FGameplayEffectModCallbackData& EffectData) override;
 
 	virtual void GearChange(const FGearData& InGear, const bool bIsWear = true) override;
+
+	UFUNCTION(BlueprintCallable, Category="Attribute")
+	FORCEINLINE float GetAttributeValue(const EBasicAttributeType AttributeType) const
+	{
+		switch (AttributeType)
+		{
+			case EBasicAttributeType::HP:
+				return GetHealth();
+			case EBasicAttributeType::AP:
+				return GetAP();
+			case EBasicAttributeType::MP:
+				return GetMP();
+			case EBasicAttributeType::ARP:
+				return GetArmor();
+			default:
+				return 0.0f;
+		}
+	};
 };

@@ -8,6 +8,7 @@
 #include "UECRPGPlayerController.h"
 #include "Kismet/BlueprintFunctionLibrary.h"
 #include "Kismet/GameplayStatics.h"
+#include "SubSystem/DataSystem.h"
 #include "GlobalFunc.generated.h"
 
 class AUECRPGGameMode;
@@ -193,5 +194,27 @@ public:
 	static ACharacterBase* GetPlayer()
 	{
 		return GetPlayerController()->GetCurCharacter();
+	}
+
+	static FString GetLocalizationName(const FString& InStrID)
+	{
+		const auto TbLocalizationData = UGlobalFunc::GetSubsystem<UDataSystem>()->GetLocalizationData(InStrID);
+		if (TbLocalizationData != nullptr)
+		{
+			return UDataFunc::StdToFString(TbLocalizationData->cn);
+		}
+		return "";
+	}
+
+	template <typename T>
+	static FString GetLocalNameByEnum(T EnumValue)
+	{
+		const FString EnumName = UDataFunc::GetEnumName(EnumValue);
+		const auto TbLocalData = UGlobalFunc::GetSubsystem<UDataSystem>()->GetLocalizationData(EnumName);
+		if (TbLocalData != nullptr)
+		{
+			return UDataFunc::StdToFString(TbLocalData->cn);
+		}
+		return "";
 	}
 };

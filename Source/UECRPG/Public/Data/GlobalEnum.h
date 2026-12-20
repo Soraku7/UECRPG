@@ -59,6 +59,7 @@ enum class EArmorType : uint8
 	Trinket UMETA(DisplayName = "Trinket"),
 	Null UMETA(Hidden)
 };
+
 ENUM_RANGE_BY_COUNT(EArmorType, EArmorType::Null)
 
 UENUM(BlueprintType)
@@ -70,11 +71,49 @@ enum class EWeaponType : uint8
 	Sword UMETA(DisplayName = "Sword"),
 	Null UMETA(Hidden)
 };
+
 ENUM_RANGE_BY_COUNT(EWeaponType, EWeaponType::Null)
 
 UENUM(BlueprintType)
-enum class EWeaponAtkType: uint8{
+enum class EWeaponAtkType: uint8
+{
 	Range = 0 UMETA(DisplayName = "Range"),
 	Close UMETA(DisplayName = "Close"),
 	SHand UMETA(DisplayName = "Shand")
 };
+
+UENUM(BlueprintType)
+enum class EBasicAttributeType : uint8
+{
+	HP = 0 UMETA(DisplayName = "HP"),
+	ARP UMETA(DisplayName = "ARP"),
+	AP UMETA(DisplayName = "AP"),
+	MP UMETA(DisplayName = "MP"),
+};
+ENUM_RANGE_BY_FIRST_AND_LAST(EBasicAttributeType, EBasicAttributeType::HP, EBasicAttributeType::MP);
+
+UENUM(BlueprintType)
+enum class ECoreAttributeType : uint8
+{
+	Strength = 0 UMETA(DisplayName = "Strength"),
+	Agility UMETA(DisplayName = "Agility"),
+	Toughness UMETA(DisplayName = "Toughness"),
+	Preception UMETA(DisplayName = "Preception"),
+	Willpower UMETA(DisplayName = "Willpower"),
+	Intelligence UMETA(DisplayName = "Intelligence"),
+	Fellowship UMETA(DisplayName = "Fellowship")
+};
+ENUM_RANGE_BY_FIRST_AND_LAST(ECoreAttributeType, ECoreAttributeType::Strength, ECoreAttributeType::Fellowship);
+
+UENUM(BlueprintType)
+enum class EBattleAttributeType : uint8
+{
+	Attack = 0 UMETA(DisplayName = "Attack"),
+	Defence UMETA(DisplayName = "Defence"),
+	Speed UMETA(DisplayName = "Speed"),
+	Critical UMETA(DisplayName = "Critical"),
+	Hit UMETA(DisplayName = "Hit"),
+	Dodge UMETA(DisplayName = "Dodge"),
+};
+ENUM_RANGE_BY_FIRST_AND_LAST(EBattleAttributeType, EBattleAttributeType::Attack, EBattleAttributeType::Dodge);
+

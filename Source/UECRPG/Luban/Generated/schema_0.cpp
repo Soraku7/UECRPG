@@ -276,6 +276,31 @@ bool Uni::BasicInfo::deserializeBasicInfo(::luban::ByteBuf& _buf, ::luban::Share
 }
 
 
+bool Uni::LocalizationTable::deserialize(::luban::ByteBuf& _buf)
+{
+
+    if(!_buf.readString(id)) return false;
+    if(!_buf.readString(cn)) return false;
+    if(!_buf.readString(en)) return false;
+
+    return true;
+}
+
+bool Uni::LocalizationTable::deserializeLocalizationTable(::luban::ByteBuf& _buf, ::luban::SharedPtr<Uni::LocalizationTable>& _out)
+{
+    _out.reset(LUBAN_NEW(Uni::LocalizationTable));
+    if (_out->deserialize(_buf))
+    {
+        return true;
+    }
+    else
+    { 
+        _out.reset();
+        return false;
+    }
+}
+
+
 bool vector2::deserialize(::luban::ByteBuf& _buf)
 {
 

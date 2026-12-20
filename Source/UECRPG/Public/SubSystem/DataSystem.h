@@ -44,4 +44,9 @@ public:
 	{
 		return GlobalTables.TbWeapon.get(ItemID);
 	}
+	
+	FORCEINLINE luban::SharedPtr<cfg::Uni::LocalizationTable> GetLocalizationData(const FString& LocalizationID)
+	{
+		return GlobalTables.TbLocalization.get(UDataFunc::FStringToStd(LocalizationID));
+	}
 };

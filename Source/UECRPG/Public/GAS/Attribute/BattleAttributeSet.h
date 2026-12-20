@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "AbilitySystemComponent.h"
 #include "AttributeSetBase.h"
+#include "Data/GlobalEnum.h"
 #include "BattleAttributeSet.generated.h"
 //
 // #define ATTRIBUTE_ACCESSORS(ClassName, PropertyName) \
@@ -58,4 +59,26 @@ public:
 	virtual void PostGameplayEffectExecute(const FGameplayEffectModCallbackData& EffectData) override;
 
 	virtual void GearChange(const FGearData& InGear, const bool bIsWear = true) override;
+
+	UFUNCTION(BlueprintCallable, Category="Attribute")
+	FORCEINLINE float GetAttributeValue(const EBattleAttributeType AttributeType) const
+	{
+		switch (AttributeType)
+		{
+			case EBattleAttributeType::Attack:
+				return GetAttack();
+			case EBattleAttributeType::Defence:
+				return GetDefence();
+			case EBattleAttributeType::Speed:
+				return GetSpeed();
+			case EBattleAttributeType::Critical:
+				return GetCritical();
+			case EBattleAttributeType::Hit:
+				return GetHit();
+			case EBattleAttributeType::Dodge:
+				return GetDodge();
+			default:
+				return 0.0f;
+		}
+	};
 };

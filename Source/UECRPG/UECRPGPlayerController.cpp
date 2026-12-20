@@ -18,6 +18,7 @@
 #include "Function/GlobalFunc.h"
 #include "SubState/SubStateBase.h"
 #include "SubSystem/UISystem.h"
+#include "UI/Character/CharacterUI.h"
 #include "UI/Inventory/InventoryUI.h"
 
 AUECRPGPlayerController::AUECRPGPlayerController()
@@ -141,7 +142,8 @@ void AUECRPGPlayerController::OnTouchReleased()
 
 void AUECRPGPlayerController::OnInventoryToggled()
 {
-	UGlobalFunc::GetSubsystem<UUISystem>()->ToggleUI<UInventoryUI>();
+	// UGlobalFunc::GetSubsystem<UUISystem>()->ToggleUI<UInventoryUI>();
+	UGlobalFunc::GetSubsystem<UUISystem>()->ToggleUI<UCharacterUI>();
 }
 
 void AUECRPGPlayerController::UpdateCachedDestination()

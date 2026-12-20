@@ -50,7 +50,7 @@ public:
 	template <typename T>
 	static FString GetEnumName(T EnumValue)
 	{
-		const UEnum* EnumPtr = StaticEnum<T>;
+		const UEnum* EnumPtr = StaticEnum<T>();
 		return EnumPtr->GetNameStringByValue(static_cast<int64>(EnumValue));
 	}
 

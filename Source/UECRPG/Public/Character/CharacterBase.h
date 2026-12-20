@@ -81,6 +81,9 @@ public:
 	FORCEINLINE FString GetCharacterID() const { return CharacterID; }
 
 	UFUNCTION(BlueprintCallable)
+	FORCEINLINE FCharacterInfoData GetCharacterInfoData() const { return CharacterInfoData; }
+
+	UFUNCTION(BlueprintCallable)
 	FORCEINLINE EFactionType GetFaction() const { return Faction; }
 
 	UFUNCTION(BlueprintCallable)

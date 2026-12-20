@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "AbilitySystemComponent.h"
 #include "AttributeSetBase.h"
+#include "Data/GlobalEnum.h"
 #include "CoreAttributeSet.generated.h"
 
 /**
@@ -56,4 +57,28 @@ public:
 	virtual void PostGameplayEffectExecute(const FGameplayEffectModCallbackData& EffectData) override;
 
 	virtual void GearChange(const FGearData& InGear, const bool bIsWear = true) override;
+
+	UFUNCTION(BlueprintCallable, Category="Attribute")
+	FORCEINLINE float GetAttributeValue(const ECoreAttributeType AttributeType) const
+	{
+		switch (AttributeType)
+		{
+			case ECoreAttributeType::Strength:
+				return GetStrength();
+			case ECoreAttributeType::Agility:
+				return GetAgility();
+			case ECoreAttributeType::Toughness:
+				return GetToughness();
+			case ECoreAttributeType::Preception:
+				return GetPreception();
+			case ECoreAttributeType::Willpower:
+				return GetWillpower();
+			case ECoreAttributeType::Intelligence:
+				return GetIntelligence();
+			case ECoreAttributeType::Fellowship:
+				return GetFellowship();
+			default:
+				return 0.0f;
+		}
+	};
 };

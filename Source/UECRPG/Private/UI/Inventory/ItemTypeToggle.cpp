@@ -4,9 +4,10 @@
 #include "UI/Inventory/ItemTypeToggle.h"
 
 #include "UECRPG.h"
+#include "Function/GlobalFunc.h"
 
 void UItemTypeToggle::RefreshData(const EItemType InType)
 {
 	ItemType = InType;
-	SetText(ItemTypeName[static_cast<uint8>(InType)]);
+	SetText(UGlobalFunc::GetLocalNameByEnum(InType));
 }

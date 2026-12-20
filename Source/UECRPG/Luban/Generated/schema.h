@@ -202,6 +202,7 @@ namespace Item { struct ItemData; }
 namespace Item { struct ItemTable; }
 namespace Item { struct WeaponTable; }
 namespace Uni { struct BasicInfo; }
+namespace Uni { struct LocalizationTable; }
  struct vector2; 
  struct vector3; 
  struct vector4; 
@@ -632,6 +633,36 @@ struct BasicInfo : public luban::CfgBean
 
 }
 
+namespace Uni {
+
+struct LocalizationTable : public luban::CfgBean 
+{
+    static bool deserializeLocalizationTable(::luban::ByteBuf& _buf, ::luban::SharedPtr<LocalizationTable>& _out);
+
+    virtual ~LocalizationTable() {}
+
+    bool deserialize(::luban::ByteBuf& _buf);
+
+    /**
+     * id
+     */
+    ::luban::String id;
+    /**
+     * 中文
+     */
+    ::luban::String cn;
+    /**
+     * 英文
+     */
+    ::luban::String en;
+
+    static constexpr int __ID__ = 1067800311;
+
+    int getTypeId() const override { return __ID__; }
+};
+
+}
+
 
 
 struct vector2 : public luban::CfgBean 
@@ -867,6 +898,49 @@ class TbCharacter
 
 }
 
+namespace Uni {
+
+
+class TbLocalization
+{
+    private:
+    ::luban::HashMap<::luban::String, ::luban::SharedPtr<Uni::LocalizationTable>> _dataMap;
+    ::luban::Vector<::luban::SharedPtr<Uni::LocalizationTable>> _dataList;
+    
+    public:
+    bool load(::luban::ByteBuf& _buf)
+    {        
+        int n;
+        if (!_buf.readSize(n)) return false;
+        for(; n > 0 ; --n)
+        {
+            ::luban::SharedPtr<Uni::LocalizationTable> _v;
+            if(!Uni::LocalizationTable::deserializeLocalizationTable(_buf, _v)) return false;
+            _dataList.push_back(_v);
+            _dataMap[_v->id] = _v;
+        }
+        return true;
+    }
+
+    const ::luban::HashMap<::luban::String, ::luban::SharedPtr<Uni::LocalizationTable>>& getDataMap() const { return _dataMap; }
+    const ::luban::Vector<::luban::SharedPtr<Uni::LocalizationTable>>& getDataList() const { return _dataList; }
+
+    Uni::LocalizationTable* getRaw(::luban::String key)
+    { 
+        auto it = _dataMap.find(key);
+        return it != _dataMap.end() ? it->second.get() : nullptr;
+    }
+
+    ::luban::SharedPtr<Uni::LocalizationTable> get(::luban::String key)
+    { 
+        auto it = _dataMap.find(key);
+        return it != _dataMap.end() ? it->second : nullptr;
+    }
+
+};
+
+}
+
 class Tables
 {
     public:
@@ -874,6 +948,7 @@ class Tables
      Item::TbWeapon TbWeapon;
      Item::TbArmor TbArmor;
      Character::TbCharacter TbCharacter;
+     Uni::TbLocalization TbLocalization;
 
     bool load(::luban::Loader<::luban::ByteBuf> loader)
     {
@@ -890,6 +965,9 @@ class Tables
         buf.clear();
         if (!loader(buf, "character_tbcharacter")) return false;
         if (!TbCharacter.load(buf)) return false;
+        buf.clear();
+        if (!loader(buf, "uni_tblocalization")) return false;
+        if (!TbLocalization.load(buf)) return false;
         return true;
     }
 };
