@@ -69,14 +69,14 @@ void UBasicAttributeSet::GearChange(const FGearData& InGear, const bool bIsWear)
 	const float Sign = bIsWear ? 1.f : -1.f;
 
 	SetMaxHealth(GetMaxHealth() + InGear.BasicAttrData.HP * Sign);
-	SetHealth(GetHealth());
+	SetHealth(GetHealth() + InGear.BasicAttrData.HP * Sign);
 
 	SetMaxArmor(GetMaxArmor() + InGear.BasicAttrData.ARP * Sign);
-	SetArmor(GetArmor());
+	SetArmor(GetArmor() + InGear.BasicAttrData.ARP * Sign);
 
 	SetMaxAP(GetMaxAP() + InGear.BasicAttrData.AP * Sign);
-	SetAP(GetMaxAP());
+	SetAP(GetAP() + InGear.BasicAttrData.AP * Sign);
 
-	SetMaxMP(GetMaxMP() + InGear.BasicAttrData.AP * Sign);
-	SetAP(GetMaxAP());
+	SetMaxMP(GetMaxMP() + InGear.BasicAttrData.MP * Sign);
+	SetMP(GetMP() + InGear.BasicAttrData.MP * Sign);
 }

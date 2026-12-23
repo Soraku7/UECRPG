@@ -125,7 +125,7 @@ struct FGearData
 		LevelR(TableData->levelR),
 		Model(""), Socket(""),
 		BasicAttrData(FBasicAttrData(TableData->attrBasic)), CoreAttrData(FCoreAttrData(TableData->attrCore)),
-		CoreAttrR(FCoreAttrData(TableData->attrCoreR))
+		CoreAttrR(FCoreAttrData(TableData->attrCoreR)), BattleAttrData(FBattleAttrData(TableData->attrBattle))
 	{
 	}
 };

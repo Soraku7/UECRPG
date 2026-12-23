@@ -7,6 +7,11 @@
 #include "Interfaces/UnitComponentInterface.h"
 #include "EquipComponent.generated.h"
 
+class UEquipmentSlot;
+class UInventorySlot;
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FArmorChangeSignature, const bool, bRefreshAttribute);
+
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FWeaponChangeSignature, const bool, bRefreshAttribute);
 
 class UWeaponObject;
 class UItemObject;
@@ -33,6 +38,13 @@ protected:
 	TMap<uint8, TObjectPtr<UWeaponObject>> Weapons;
 
 public:
+	UPROPERTY(BlueprintAssignable)
+	FArmorChangeSignature OnArmorChangeDelegate;
+
+	UPROPERTY(BlueprintAssignable)
+	FWeaponChangeSignature OnWeaponChangeDelegate;
+
+public:
 	virtual void DoInitialize() override;
 
 	virtual void DoReset() override;
@@ -43,9 +55,15 @@ public:
 
 	bool AutoEquip(UItemObject* Item);
 
+	void EquipToSlot(UInventorySlot* FromSlot, const UEquipmentSlot* ToSlot);
+
+	void UnEquipFromSlot(const UEquipmentSlot* FromSlot);
+
 	void EquipArmor(UArmorObject* Armor, const EArmorType ArmorType);
-	
+
 	void EquipWeapon(UWeaponObject* Weapon, const uint8 SlotIndex);
+
+	void SwapWeapon();
 
 	FORCEINLINE TMap<EArmorType, TObjectPtr<UArmorObject>> GetArmors() { return Armors; }
 

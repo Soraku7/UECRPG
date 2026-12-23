@@ -78,6 +78,14 @@ bool UEquipComponent::AutoEquip(UItemObject* Item)
 	return false;
 }
 
+void UEquipComponent::EquipToSlot(UInventorySlot* FromSlot, const UEquipmentSlot* ToSlot)
+{
+}
+
+void UEquipComponent::UnEquipFromSlot(const UEquipmentSlot* FromSlot)
+{
+}
+
 void UEquipComponent::EquipArmor(UArmorObject* Armor, const EArmorType ArmorType)
 {
 	const auto CurSlotArmor = Armors.FindRef(ArmorType);
@@ -89,6 +97,11 @@ void UEquipComponent::EquipArmor(UArmorObject* Armor, const EArmorType ArmorType
 	Armors.Add(ArmorType, Armor);
 	Owner->GearChange(Armor->GetGearData(), true);
 	UGlobalFunc::GetSubsystem<UInventorySystem>()->ReduceItem(Armor->GetItemID());
+	
+	if (OnArmorChangeDelegate.IsBound())
+	{
+		OnArmorChangeDelegate.Broadcast(true);
+	}
 }
 
 void UEquipComponent::EquipWeapon(UWeaponObject* Weapon, const uint8 SlotIndex)
@@ -114,11 +127,20 @@ void UEquipComponent::EquipWeapon(UWeaponObject* Weapon, const uint8 SlotIndex)
 		const auto AnotherSlotWeapon = Weapons.FindRef(AnotherSlotIndex);
 		if (IsValid(AnotherSlotWeapon))
 		{
-			UGlobalFunc::GetSubsystem<UInventorySystem>()->AddItem(AnotherSlotIndex);
+			UGlobalFunc::GetSubsystem<UInventorySystem>()->AddItem(AnotherSlotWeapon->GetItemID());
 			Owner->GearChange(AnotherSlotWeapon->GetGearData(), false);
 		}
 		Weapons.Add(AnotherSlotIndex, Weapon);
 	}
 
 	UGlobalFunc::GetSubsystem<UInventorySystem>()->ReduceItem(Weapon->GetItemID());
+	
+	if (OnWeaponChangeDelegate.IsBound())
+	{
+		OnWeaponChangeDelegate.Broadcast(true);
+	}
+}
+
+void UEquipComponent::SwapWeapon()
+{
 }

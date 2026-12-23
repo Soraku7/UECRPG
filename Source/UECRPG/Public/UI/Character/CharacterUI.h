@@ -56,7 +56,10 @@ protected:
 	TMap<uint8, TObjectPtr<UEquipmentSlot>> BattleItemMap;
 
 	UPROPERTY()
-	TArray<TObjectPtr<UEquipmentSlot>> WeaponSlot;
+	TArray<TObjectPtr<UEquipmentSlot>> WeaponSlots;
+	
+	UPROPERTY()
+	TMap<uint8, UEquipmentSlot*> ArmorSlots;
 
 protected:
 	virtual void NativeOnInitialized() override;

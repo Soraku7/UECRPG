@@ -53,7 +53,10 @@ protected:
 	TObjectPtr<UInputAction> SetDestinationTouchAction;
 
 	UPROPERTY(EditAnywhere, Category = "Input")
-	TObjectPtr<UInputAction> ToggleInventoryAction;
+	TObjectPtr<UInputAction> ToggleInventoryUIAction;
+	
+	UPROPERTY(EditAnywhere, Category = "Input")
+	TObjectPtr<UInputAction> ToggleCharacterUIAction;
 
 	UPROPERTY(EditAnywhere, Category = "Input")
 	TObjectPtr<UInputAction> CameraRotateAction;
@@ -106,7 +109,8 @@ protected:
 	void OnTouchTriggered();
 	void OnTouchReleased();
 
-	void OnInventoryToggled();
+	void OnInventoryUIToggled();
+	void OnCharacterUIToggled();
 
 	/** Helper function to get the move destination */
 	void UpdateCachedDestination();

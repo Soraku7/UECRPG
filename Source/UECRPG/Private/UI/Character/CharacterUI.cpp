@@ -2,12 +2,15 @@
 
 
 #include "UI/Character/CharacterUI.h"
+#include "UI/Character/EquipmentSlot.h"
 
 #include "Character/CharacterBase.h"
+#include "Character/Component/EquipComponent.h"
 #include "Components/Button.h"
 #include "Components/TextBlock.h"
 #include "Components/VerticalBox.h"
 #include "Components/VerticalBoxSlot.h"
+#include "Components/WrapBox.h"
 #include "Data/GlobalEnum.h"
 #include "Function/DataFunc.h"
 #include "Function/GlobalFunc.h"
@@ -36,6 +39,29 @@ void UCharacterUI::NativeOnInitialized()
 		const auto AttributeItem = AddNewText();
 		BattleAttributeBox->AddChild(AttributeItem);
 		AttributeItemMap.Add(UDataFunc::GetEnumName(AttributeType), AttributeItem);
+	}
+
+	for (const EArmorType ArmorType : TEnumRange<EArmorType>())
+	{
+		const auto ArmorSlotItem = CreateWidget<UEquipmentSlot>(this, UEquipmentSlotClass);
+		EquipmentPanel->AddChild(ArmorSlotItem);
+		ArmorSlotItem->RefreshData(nullptr);
+		ArmorSlotItem->SetParent(this);
+
+		uint8 Index = static_cast<uint8>(ArmorType);
+		ArmorSlotItem->SetSlotInfo(EItemType::Armor, Index);
+		ArmorSlots.Add(Index, ArmorSlotItem);
+	}
+
+	for (uint8 i = 0; i < 2; i++)
+	{
+		const auto WeaponSlotItem = CreateWidget<UEquipmentSlot>(this, UEquipmentSlotClass);
+		WeaponPanel->AddChild(WeaponSlotItem);
+		WeaponSlotItem->RefreshData(nullptr);
+		WeaponSlotItem->SetParent(this);
+
+		WeaponSlotItem->SetSlotInfo(EItemType::Weapon, i);
+		WeaponSlots.Add(WeaponSlotItem);
 	}
 
 	Super::NativeOnInitialized();
@@ -77,14 +103,51 @@ void UCharacterUI::RefreshCharacterData(ACharacterBase* InCharacter)
 	RefreshWeapon(false);
 
 	RefreshAttribute();
+
+	const auto EquipComponent = CurCharacter->GetEquipComponent();
+	if (IsValid(EquipComponent))
+	{
+		EquipComponent->OnArmorChangeDelegate.Clear();
+		EquipComponent->OnWeaponChangeDelegate.Clear();
+		EquipComponent->OnArmorChangeDelegate.AddDynamic(this, &UCharacterUI::RefreshArmor);
+		EquipComponent->OnWeaponChangeDelegate.AddDynamic(this, &UCharacterUI::RefreshWeapon);
+	}
 }
 
 void UCharacterUI::RefreshArmor(const bool bRefreshAttribute)
 {
+	if (!IsValid(CurCharacter))
+	{
+		return;
+	}
+
+	for (const auto ArmorSlot : ArmorSlots)
+	{
+		ArmorSlot.Value->RefreshEquipInfo(CurCharacter->GetEquipComponent());
+	}
+
+	if (bRefreshAttribute)
+	{
+		RefreshAttribute();
+	}
 }
 
 void UCharacterUI::RefreshWeapon(const bool bRefreshAttribute)
 {
+	if (!IsValid(CurCharacter))
+	{
+		return;
+	}
+	
+	for (uint8 i = 0 ; i < 2; i++)
+	{
+		WeaponSlots[i]->RefreshEquipInfo(CurCharacter->GetEquipComponent());
+	}
+	
+	if (bRefreshAttribute)
+	{
+		RefreshAttribute();
+	}
 }
 
 void UCharacterUI::RefreshAttribute()

@@ -74,8 +74,10 @@ void AUECRPGPlayerController::SetupInputComponent()
 			EnhancedInputComponent->BindAction(SetDestinationTouchAction, ETriggerEvent::Canceled, this,
 			                                   &AUECRPGPlayerController::OnTouchReleased);
 
-			EnhancedInputComponent->BindAction(ToggleInventoryAction, ETriggerEvent::Started, this,
-			                                   &AUECRPGPlayerController::OnInventoryToggled);
+			EnhancedInputComponent->BindAction(ToggleInventoryUIAction, ETriggerEvent::Started, this,
+			                                   &AUECRPGPlayerController::OnInventoryUIToggled);
+			EnhancedInputComponent->BindAction(ToggleCharacterUIAction, ETriggerEvent::Started, this,
+			                                   &AUECRPGPlayerController::OnCharacterUIToggled);
 
 			EnhancedInputComponent->BindAction(CameraRotateAction, ETriggerEvent::Triggered, this,
 			                                   &AUECRPGPlayerController::OnCameraRotate);
@@ -140,9 +142,13 @@ void AUECRPGPlayerController::OnTouchReleased()
 	OnSetDestinationReleased();
 }
 
-void AUECRPGPlayerController::OnInventoryToggled()
+void AUECRPGPlayerController::OnInventoryUIToggled()
 {
-	// UGlobalFunc::GetSubsystem<UUISystem>()->ToggleUI<UInventoryUI>();
+	UGlobalFunc::GetSubsystem<UUISystem>()->ToggleUI<UInventoryUI>();
+}
+
+void AUECRPGPlayerController::OnCharacterUIToggled()
+{
 	UGlobalFunc::GetSubsystem<UUISystem>()->ToggleUI<UCharacterUI>();
 }
 
