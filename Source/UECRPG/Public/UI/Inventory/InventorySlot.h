@@ -66,4 +66,6 @@ public:
 	FORCEINLINE void SetParent(UUIBase* InParentUI) { ParentUI = InParentUI; }
 
 	FORCEINLINE UUIBase* GetParentUI() { return ParentUI; }
+
+	FORCEINLINE UItemObject* GetItem() { return Item; }
 };

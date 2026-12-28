@@ -3,26 +3,62 @@
 
 #include "UI/Character/EquipmentSlot.h"
 
+#include "Character/CharacterBase.h"
 #include "Character/Component/EquipComponent.h"
 #include "Components/Image.h"
+#include "Function/GlobalFunc.h"
 #include "Item/ArmorObject.h"
 #include "Item/WeaponObject.h"
+#include "SubSystem/InventorySystem.h"
+#include "UI/Inventory/ItemDragDropOperation.h"
 
 void UEquipmentSlot::NativeOnDragEnter(const FGeometry& InGeometry, const FDragDropEvent& InDragDropEvent,
                                        UDragDropOperation* InOperation)
 {
 	Super::NativeOnDragEnter(InGeometry, InDragDropEvent, InOperation);
+	const auto DragOperation = Cast<UItemDragDropOperation>(InOperation);
+	if (IsValid(DragOperation))
+	{
+		bDragIsSameSlot = IsSameSlotItem(DragOperation->InventoryItem->GetItem());
+		bIsDragSelf = Item == DragOperation->InventoryItem->GetItem();
+		if (!bIsDragSelf)
+		{
+			Hint->SetVisibility(ESlateVisibility::Visible);
+			Hint->SetBrushTintColor(bDragIsSameSlot ? FLinearColor::Green : FLinearColor::Red);
+		}
+	}
+	else
+	{
+		bDragIsSameSlot = false;
+		Hint->SetVisibility(ESlateVisibility::Collapsed);
+	}
 }
 
 void UEquipmentSlot::NativeOnDragLeave(const FDragDropEvent& InDragDropEvent, UDragDropOperation* InOperation)
 {
 	Super::NativeOnDragLeave(InDragDropEvent, InOperation);
+
+	bDragIsSameSlot = false;
+	Hint->SetVisibility(ESlateVisibility::Collapsed);
 }
 
 bool UEquipmentSlot::NativeOnDrop(const FGeometry& InGeometry, const FDragDropEvent& InDragDropEvent,
                                   UDragDropOperation* InOperation)
 {
-	return Super::NativeOnDrop(InGeometry, InDragDropEvent, InOperation);
+	Hint->SetVisibility(ESlateVisibility::Collapsed);
+
+	const auto DragOperation = Cast<UItemDragDropOperation>(InOperation);
+	if (IsValid(DragOperation))
+	{
+		if (bDragIsSameSlot && !bIsDragSelf)
+		{
+			UGlobalFunc::GetPlayerController()->GetCurCharacter()->GetEquipComponent()->EquipToSlot(
+				DragOperation->InventoryItem, this);
+			UGlobalFunc::GetSubsystem<UInventorySystem>()->BroadcastOnDragStatus(false);
+			return true;
+		}
+	}
+	return false;
 }
 
 void UEquipmentSlot::RefreshEquipInfo(UEquipComponent* InEquipComponent)
@@ -61,20 +97,34 @@ void UEquipmentSlot::RefreshData(UItemObject* InItem, const int32 ShowNum)
 
 void UEquipmentSlot::DoAcquire()
 {
-	Super::DoAcquire();
+	UGlobalFunc::GetSubsystem<UInventorySystem>()->AddItem(Item->GetItemID());
+	EquipComponent->UnEquipFromSlot(this);
 }
 
 void UEquipmentSlot::DoStore()
 {
-	Super::DoStore();
+	UGlobalFunc::GetSubsystem<UInventorySystem>()->BroadcastItemCollect(Item->GetItemID(), ItemNum);
+	EquipComponent->UnEquipFromSlot(this);
 }
 
 void UEquipmentSlot::DoDiscard()
 {
-	Super::DoDiscard();
+	EquipComponent->UnEquipFromSlot(this);
 }
 
 bool UEquipmentSlot::IsSameSlotItem(UItemObject* DragItem) const
 {
-	return false;
+	if(DragItem->GetData().ItemType != SlotType)
+	{
+		return false;
+	}
+	if(DragItem->GetData().ItemType == EItemType::Armor)
+	{
+		const auto DragArmor = Cast<UArmorObject>(DragItem);
+		if (static_cast<EArmorType>(SlotIndex) != DragArmor->GetArmorType())
+		{
+			return false;
+		}
+	}
+	return true;
 }

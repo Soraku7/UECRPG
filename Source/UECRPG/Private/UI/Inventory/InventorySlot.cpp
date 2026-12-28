@@ -4,6 +4,8 @@
 #include "Public/UI/Inventory/InventorySlot.h"
 
 
+#include "Character/CharacterBase.h"
+#include "Character/Component/EquipComponent.h"
 #include "Function/GlobalFunc.h"
 #include "Runtime/UMG/Public/Components/Image.h"
 #include "Runtime/UMG/Public/Components/TextBlock.h"
@@ -102,6 +104,7 @@ void UInventorySlot::RefreshData(UItemObject* InItem, const int32 ShowNum)
 
 void UInventorySlot::DoAutoAction()
 {
+	UGlobalFunc::GetPlayerController()->GetCurCharacter()->GetEquipComponent()->AutoEquip(Item);
 }
 
 void UInventorySlot::DoAcquire()

@@ -10,6 +10,7 @@
 #include "Item/WeaponObject.h"
 #include "SubSystem/DataSystem.h"
 #include "SubSystem/InventorySystem.h"
+#include "UI/Character/EquipmentSlot.h"
 
 
 // Sets default values for this component's properties
@@ -80,10 +81,75 @@ bool UEquipComponent::AutoEquip(UItemObject* Item)
 
 void UEquipComponent::EquipToSlot(UInventorySlot* FromSlot, const UEquipmentSlot* ToSlot)
 {
+	switch (ToSlot->SlotType)
+	{
+	case EItemType::Weapon:
+		{
+			if (FromSlot->IsA(UEquipmentSlot::StaticClass()))
+			{
+				SwapWeapon();
+			}
+			else
+			{
+				const auto Weapon = Cast<UWeaponObject>(FromSlot->GetItem());
+				if (IsValid(Weapon))
+				{
+					EquipWeapon(Weapon, ToSlot->SlotIndex);
+				}
+			}
+		}
+		break;
+	case EItemType::Armor:
+		{
+			const auto Armor = Cast<UArmorObject>(FromSlot->GetItem());
+			if (IsValid(Armor))
+			{
+				EquipArmor(Armor, Armor->GetArmorType());
+			}
+		}
+		break;
+	default:
+		break;
+	}
 }
 
-void UEquipComponent::UnEquipFromSlot(const UEquipmentSlot* FromSlot)
+void UEquipComponent::UnEquipFromSlot(UEquipmentSlot* FromSlot)
 {
+	switch (FromSlot->SlotType)
+	{
+	case EItemType::Armor:
+		{
+			const auto Armor = Cast<UArmorObject>(FromSlot->GetItem());
+			Armors.Remove(Armor->GetArmorType());
+			Owner->GearChange(Armor->GetGearData(), false);
+
+			if (OnArmorChangeDelegate.IsBound())
+			{
+				OnArmorChangeDelegate.Broadcast(true);
+			}
+		}
+		break;
+
+	case EItemType::Weapon:
+		{
+			const auto Weapon = Cast<UWeaponObject>(FromSlot->GetItem());
+
+			if (Weapon->IsTwoHand())
+			{
+				Weapons.Empty();
+			}
+			else
+			{
+				Weapons.Remove(FromSlot->SlotIndex);
+			}
+			Owner->GearChange(Weapon->GetGearData(), false);
+
+			if (OnWeaponChangeDelegate.IsBound())
+			{
+				OnWeaponChangeDelegate.Broadcast(true);
+			}
+		}
+	}
 }
 
 void UEquipComponent::EquipArmor(UArmorObject* Armor, const EArmorType ArmorType)
@@ -97,7 +163,7 @@ void UEquipComponent::EquipArmor(UArmorObject* Armor, const EArmorType ArmorType
 	Armors.Add(ArmorType, Armor);
 	Owner->GearChange(Armor->GetGearData(), true);
 	UGlobalFunc::GetSubsystem<UInventorySystem>()->ReduceItem(Armor->GetItemID());
-	
+
 	if (OnArmorChangeDelegate.IsBound())
 	{
 		OnArmorChangeDelegate.Broadcast(true);
@@ -134,7 +200,7 @@ void UEquipComponent::EquipWeapon(UWeaponObject* Weapon, const uint8 SlotIndex)
 	}
 
 	UGlobalFunc::GetSubsystem<UInventorySystem>()->ReduceItem(Weapon->GetItemID());
-	
+
 	if (OnWeaponChangeDelegate.IsBound())
 	{
 		OnWeaponChangeDelegate.Broadcast(true);
@@ -143,4 +209,28 @@ void UEquipComponent::EquipWeapon(UWeaponObject* Weapon, const uint8 SlotIndex)
 
 void UEquipComponent::SwapWeapon()
 {
+	const auto RHandWeapon = Weapons.FindRef(0);
+	const auto LHandWeapon = Weapons.FindRef(1);
+
+	if (IsValid(RHandWeapon))
+	{
+		Weapons.Add(1, RHandWeapon);
+	}
+	else
+	{
+		Weapons.Remove(1);
+	}
+	if (IsValid(LHandWeapon))
+	{
+		Weapons.Add(0, LHandWeapon);
+	}
+	else
+	{
+		Weapons.Remove(0);
+	}
+
+	if (OnWeaponChangeDelegate.IsBound())
+	{
+		OnWeaponChangeDelegate.Broadcast(true);
+	}
 }

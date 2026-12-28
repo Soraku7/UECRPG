@@ -57,7 +57,7 @@ public:
 
 	void EquipToSlot(UInventorySlot* FromSlot, const UEquipmentSlot* ToSlot);
 
-	void UnEquipFromSlot(const UEquipmentSlot* FromSlot);
+	void UnEquipFromSlot(UEquipmentSlot* FromSlot);
 
 	void EquipArmor(UArmorObject* Armor, const EArmorType ArmorType);
 
